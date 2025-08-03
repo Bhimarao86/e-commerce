@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signup</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Background image with blur effect */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('../e-commerce/img/signup_bc_blur.png') no-repeat center center/cover;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    #div1 {
+      /* Changed background to a light purple gradient */
+      background: linear-gradient(135deg, rgba(230, 230, 250, 0.95), rgba(245, 240, 255, 0.95));
+      padding: 25px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 360px;
+      z-index: 1;
+    }
+
+    .logo-container {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .logo-container img {
+      height: 45px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .groups {
+      margin-bottom: 12px;
+    }
+
+    .groups label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #333;
+      font-size: 13px;
+    }
+
+    .groups input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .groups input:focus {
+      border-color: #5b6ee1;
+      outline: none;
+    }
+
+    .error {
+      color: #d93025;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .button-group {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 9px 22px;
+      margin: 6px 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #7c0ebc81;
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.3s ease; /* Added for smooth transition */
+    }
+
+    button:hover {
+      background-color: #040109; /* Changed hover color to light purple */
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .login-link a {
+      color: #5b6ee1;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 400px) {
+      #div1 {
+        padding: 20px 15px;
+      }
+    }
+
+    @media (max-height: 500px) {
+      body {
+        align-items: flex-start;
+        padding-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="div1">
+    <div class="logo-container">
+      <img src="../e-commerce/img/logo.png" alt="Cara Logo">
+    </div>
+
+    <h2>Create an Account</h2>
+
+    <form id="form" novalidate>
+      <div class="groups">
+        <label for="Fname">First Name</label>
+        <input type="text" id="Fname" placeholder="Enter the First Name">
+        <span id="fError" class="error"></span>
+      </div>
+
+      <div class="groups">
+        <label for="Lname">Last Name</label>
+        <input type="text" id="Lname" placeholder="Enter the Last Name">
+        <span id="lError" class="error"></span>
+      </div>
+
+      <div class="groups">
+        <label for="Password">Password</label>
+        <input type="password" id="Password" placeholder="Enter the Password">
+        <span id="passError" class="error"></span>
+      </div>
+
+      <div class="groups">
+        <label for="Cpass">Confirm Password</label>
+        <input type="password" id="Cpass" placeholder="Confirm the Password">
+        <span id="confirmError" class="error"></span>
+      </div>
+
+      <div class="groups">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter the Email">
+        <span id="emailError" class="error"></span>
+      </div>
+
+      <div class="groups">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" placeholder="Enter the Phone Number">
+        <span id="numError" class="error"></span>
+      </div>
+
+      <div class="button-group">
+        <button type="submit">Signup</button>
+        <button type="reset">Cancel</button>
+      </div>
+
+      <div class="login-link">
+        Already have an account? <a href="index.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="JS/signUp.js"></script>
+</body>
+</html>

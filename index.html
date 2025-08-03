@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - CARA</title>
+  <link rel="stylesheet" href="CSS/index.css">
+  <style>
+    /* Core layout */
+    body {
+      margin: 0;
+      padding: 20px; /* Added padding for smaller screens */
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background blur image */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("../e-commerce/img/login_blur.png") no-repeat center center/cover;
+      filter: blur(2px);
+      z-index: -2;
+    }
+
+    /* Light overlay tint */
+    body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(244, 241, 238, 0.6);
+      z-index: -1;
+    }
+
+    /* Login card */
+    #div1 {
+      width: 100%; /* Changed to 100% */
+      max-width: 360px; /* Added max-width for responsiveness */
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(3px);
+      text-align: center;
+    }
+
+    /* Brand logo */
+    .brand {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      height: 40px;
+      width: auto;
+    }
+
+    /* Form styling */
+    .group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+
+    .group input:focus {
+      border-color: #837AE3;
+    }
+
+    /* Error text */
+    .error {
+      color: #d93025;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* Buttons */
+    #btn {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .b1 {
+      flex: 1;
+      padding: 10px 0;
+      margin: 0 5px;
+      border: none;
+      border-radius: 8px;
+      background-color: #837AE3; /* Changed color to match focus border */
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .b1:hover {
+      background-color: #6e64cc;
+    }
+
+    /* Responsive adjustments for very small screens */
+    @media (max-width: 400px) {
+      #div1 {
+        padding: 30px 20px; /* Reduce padding on small screens */
+      }
+      .b1 {
+        font-size: 13px; /* Slightly smaller font for buttons */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="div1">
+    
+    <div class="brand">
+      <img src="../e-commerce/img/logo.png" alt="CARA Logo" class="logo">
+    </div>
+
+    <form id="loginForm">
+      <div class="group">
+        <label for="mail">Email</label>
+        <input type="email" id="mail" placeholder="Enter the email">
+        <span class="error" id="mailError"></span>
+      </div>
+
+      <div class="group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter the password">
+        <span class="error" id="passError"></span>
+      </div>
+
+      <div id="btn">
+        <button type="submit" class="b1">Login</button>
+        <button type="reset" class="b1">Cancel</button>
+      </div>
+
+      <div style="text-align:center; margin-top:15px;">
+        Don't have an account? <a href="signUp.html">Signup</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="JS/index.js"></script>
+</body>
+</html>
